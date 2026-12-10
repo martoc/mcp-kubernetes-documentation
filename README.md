@@ -19,11 +19,11 @@ An MCP (Model Context Protocol) server that provides search and retrieval tools 
 
 ### Using the Container Image (Recommended)
 
-The `martoc/mcp-kubernetes-documentation` container image is published to Docker Hub with the documentation index pre-built. Available for `linux/amd64` and `linux/arm64`.
+The `ghcr.io/martoc/mcp-kubernetes-documentation` container image is published to the GitHub Container Registry with the documentation index pre-built. Available for `linux/amd64` and `linux/arm64`.
 
 ```bash
 # Pull and run the server
-docker run -i --rm martoc/mcp-kubernetes-documentation:latest
+docker run -i --rm ghcr.io/martoc/mcp-kubernetes-documentation:latest
 ```
 
 ### Building Locally with Docker
@@ -51,22 +51,22 @@ make run
 
 ## Container Image
 
-The `martoc/mcp-kubernetes-documentation` container image is published to [Docker Hub](https://hub.docker.com/r/martoc/mcp-kubernetes-documentation). It includes the pre-built documentation index so the server is ready to use immediately.
+The `ghcr.io/martoc/mcp-kubernetes-documentation` container image is published to the [GitHub Container Registry](https://github.com/martoc/mcp-kubernetes-documentation/pkgs/container/mcp-kubernetes-documentation). It includes the pre-built documentation index so the server is ready to use immediately.
 
 | Property | Value |
 |----------|-------|
-| Registry | Docker Hub |
-| Image | `martoc/mcp-kubernetes-documentation` |
+| Registry | GitHub Container Registry |
+| Image | `ghcr.io/martoc/mcp-kubernetes-documentation` |
 | Platforms | `linux/amd64`, `linux/arm64` |
 | Base image | `python:3.12-slim` |
 | Index | Pre-built at image build time from `kubernetes/website` `main` branch |
 
 ```bash
 # Pull the latest image
-docker pull martoc/mcp-kubernetes-documentation:latest
+docker pull ghcr.io/martoc/mcp-kubernetes-documentation:latest
 
 # Run the MCP server
-docker run -i --rm martoc/mcp-kubernetes-documentation:latest
+docker run -i --rm ghcr.io/martoc/mcp-kubernetes-documentation:latest
 ```
 
 ## Configuration
@@ -80,7 +80,7 @@ Add to your `.mcp.json` or global settings to use the published container image:
   "mcpServers": {
     "kubernetes-documentation": {
       "command": "docker",
-      "args": ["run", "-i", "--rm", "martoc/mcp-kubernetes-documentation:latest"]
+      "args": ["run", "-i", "--rm", "ghcr.io/martoc/mcp-kubernetes-documentation:latest"]
     }
   }
 }
